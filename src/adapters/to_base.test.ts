@@ -1,8 +1,14 @@
 import { describe, test } from "vitest"
 import { base64Space } from "../consts/space.ts"
-import { toBase } from "./to_base.ts"
+import { bytesToBase, toBase } from "./to_base.ts"
 
 describe.concurrent("toBase", () => {
+	test("encodes zero with the first digit", ({ expect }) => {
+		expect(toBase(0n, 16n)).toBe("0")
+		expect(toBase(0n, 2n, "AB")).toBe("A")
+		expect(bytesToBase(new Uint8Array([0]), 10n)).toBe("0")
+	})
+
 	test("base 2", ({ expect }) => {
 		expect(toBase(1n, 2n)).toBe("1")
 		expect(toBase(2n, 2n)).toBe("10")
