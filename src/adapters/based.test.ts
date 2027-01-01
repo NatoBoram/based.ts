@@ -12,6 +12,11 @@ describe.concurrent("Based", () => {
 		expect(result.value).toBe("i")
 	})
 
+	test("keeps a digit for zero results", ({ expect }) => {
+		expect(base36.minus(base36).value).toBe("0")
+		expect(base2.divide(base36).value).toBe("0")
+	})
+
 	test("divide by zero", ({ expect }) => {
 		expect(() => base36.divide(zero)).toThrow(
 			new RangeError("Based division by zero"),

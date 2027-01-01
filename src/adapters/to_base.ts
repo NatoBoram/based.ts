@@ -27,7 +27,7 @@ export function toBase(
 	if (value < 0n) return `-${toBase(-value, base, space)}`
 
 	let result = ""
-	while (value) {
+	do {
 		const index = Number(value % base)
 		value /= base
 
@@ -38,7 +38,7 @@ export function toBase(
 			})
 
 		result = digit + result
-	}
+	} while (value)
 
 	return result
 }

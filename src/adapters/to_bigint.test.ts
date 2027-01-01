@@ -33,6 +33,17 @@ describe.concurrent("bytesToBigInt", () => {
 })
 
 describe.concurrent("basedToBigInt", () => {
+	test("preserves case in custom spaces", ({ expect }) => {
+		const hex = "0123456789ABCDEF"
+		expect(basedToBigInt("FF", 16n, hex)).toBe(255n)
+		expect(basedToBigInt("-FF", 16n, hex)).toBe(-255n)
+		expect(basedToBigInt("Aa", 2n, "aA")).toBe(2n)
+	})
+
+	test("accepts uppercase digits in the standard space", ({ expect }) => {
+		expect(basedToBigInt("-FF", 16n, base64Space.slice(0, 16))).toBe(-255n)
+	})
+
 	test("base 2", ({ expect }) => {
 		expect(basedToBigInt("1", 2n)).toBe(1n)
 		expect(basedToBigInt("10", 2n)).toBe(2n)

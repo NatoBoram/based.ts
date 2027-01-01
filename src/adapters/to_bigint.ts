@@ -17,7 +17,8 @@ export function basedToBigInt(
 			cause: { based, base, space },
 		})
 
-	if (base <= 36) based = based.toLowerCase()
+	// Custom spaces can assign different values to upper- and lowercase digits.
+	if (base <= 36n && base64Space.startsWith(space)) based = based.toLowerCase()
 	if (based.startsWith("-")) return -basedToBigInt(based.slice(1), base, space)
 
 	return Array.from(based).reduce((result, digit, digitIndex) => {
